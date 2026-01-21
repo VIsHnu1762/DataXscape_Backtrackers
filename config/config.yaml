@@ -1,0 +1,152 @@
+# MEDTRIAGE AI Configuration
+
+# Data Paths
+data:
+  raw_medical: "data/raw/medical_dataset.csv"
+  raw_environmental: "data/raw/environmental_dataset.csv"
+  processed: "data/processed/"
+  output: "data/output/"
+
+# Database Configuration
+database:
+  type: "sqlite"  # Options: sqlite, postgresql
+  sqlite_path: "data/medtriage.db"
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "medtriage"
+    user: "postgres"
+    password: "${DB_PASSWORD}"
+
+# Data Processing
+processing:
+  missing_value_strategy: "medical_logic"  # Options: medical_logic, knn, iterative
+  conflict_resolution: "rule_based"
+  outlier_detection: true
+  outlier_threshold: 3.0  # Standard deviations
+  
+# Feature Engineering
+features:
+  medical_features:
+    - "injury_severity_score"
+    - "vital_signs_stability"
+    - "mobility_constraint_index"
+    - "bleeding_severity_score"
+    - "infection_risk_score"
+    - "age_vulnerability_score"
+    - "consciousness_level_numeric"
+    - "compound_injury_flag"
+  
+  environmental_features:
+    - "terrain_accessibility_score"
+    - "evacuation_delay_minutes"
+    - "medical_supply_stress_ratio"
+    - "staff_availability_ratio"
+    - "power_reliability_score"
+    - "communication_delay_score"
+  
+  derived_features:
+    - "urgency_score"
+    - "response_capability_index"
+    - "resource_stress_index"
+    - "terrain_penalty_score"
+    - "total_risk_score"
+
+# Machine Learning Models
+models:
+  primary_model: "xgboost"
+  backup_model: "random_forest"
+  
+  xgboost:
+    n_estimators: 200
+    max_depth: 8
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    objective: "multi:softmax"
+    num_class: 4  # Critical, Urgent, Moderate, Stable
+    random_state: 42
+  
+  random_forest:
+    n_estimators: 150
+    max_depth: 10
+    min_samples_split: 5
+    min_samples_leaf: 2
+    random_state: 42
+  
+  feature_importance_threshold: 0.01
+  cross_validation_folds: 5
+
+# LLM Configuration
+llm:
+  provider: "ollama"  # Options: ollama, huggingface, openai
+  
+  ollama:
+    model: "llama3.2:3b"  # Options: llama3.2:3b, mistral:7b, phi3
+    base_url: "http://localhost:11434"
+    temperature: 0.3
+    max_tokens: 500
+  
+  huggingface:
+    model: "mistralai/Mistral-7B-Instruct-v0.2"
+    device: "auto"
+    temperature: 0.3
+    max_new_tokens: 500
+  
+  prompt_templates:
+    medical_reasoning: "templates/medical_reasoning.txt"
+    factor_explanation: "templates/factor_explanation.txt"
+    priority_justification: "templates/priority_justification.txt"
+
+# Prioritization Logic
+prioritization:
+  thresholds:
+    critical: 0.75  # Top 25% risk score
+    urgent: 0.50    # 50-75% risk score
+    moderate: 0.25  # 25-50% risk score
+    stable: 0.0     # Below 25% risk score
+  
+  weights:
+    injury_severity: 0.35
+    vital_signs: 0.25
+    environmental_constraints: 0.20
+    resource_availability: 0.15
+    special_conditions: 0.05  # Pregnancy, age extremes, etc.
+
+# Analytics
+analytics:
+  export_formats:
+    - "json"
+    - "csv"
+    - "excel"
+  
+  powerbi_output: "powerbi/datasets/"
+  
+  visualizations:
+    - "patient_priority_distribution"
+    - "terrain_impact_analysis"
+    - "supply_vs_demand"
+    - "factor_contribution"
+    - "critical_patient_map"
+    - "temporal_trends"
+
+# System Settings
+system:
+  batch_size: 1000
+  parallel_processing: true
+  num_workers: 4
+  log_level: "INFO"
+  log_file: "logs/medtriage.log"
+  
+# Evaluation
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+  
+  test_split: 0.2
+  validation_split: 0.1
+  stratify: true
