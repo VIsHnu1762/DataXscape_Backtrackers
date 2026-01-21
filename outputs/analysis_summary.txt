@@ -1,0 +1,18 @@
+MEDICAL PRIORITIZATION ANALYSIS SUMMARY
+================================================================================
+
+Analysis Date: 2026-01-21 20:35:05
+Total Patients: 256
+
+PRIORITY DISTRIBUTION:
+  MODERATE     : 129 ( 50.4%)
+  STABLE       :   5 (  2.0%)
+  URGENT       : 122 ( 47.7%)
+
+================================================================================
+CRITICAL INSIGHTS:
+  • Highest risk score: 0.698
+  • Average risk score: 0.486
+  • Patients needing immediate attention: 0
+  • Patients with infection risk: 38
+  • Immobile patients: 63
